@@ -1,0 +1,37 @@
+<div class="container" #container>
+    <div class="contract-form">
+      <h2>Add Contract</h2>
+  
+      <form (ngSubmit)="submitContract()" #contractForm="ngForm">
+        <!-- Project -->
+        <div class="form-group">
+          <label for="project">Project</label>
+          <select id="project" name="project" [(ngModel)]="contract.project" required>
+            <option *ngFor="let proj of projects" [ngValue]="proj.id">{{ proj.name }}</option>
+          </select>
+        </div>
+  
+        <!-- Influencer -->
+        <div class="form-group">
+          <label for="influencer">Influencer</label>
+          <select id="influencer" name="influencer" [(ngModel)]="contract.influencer" required>
+            <option *ngFor="let infl of influencers" [ngValue]="infl.id">{{ infl.name }}</option>
+          </select>
+        </div>
+  
+        <!-- Terms & Conditions -->
+        <div class="form-group">
+          <label for="terms">Terms & Conditions</label>
+          <textarea
+            id="terms"
+            name="terms"
+            [(ngModel)]="contract.termsAndConditions"
+            required
+          ></textarea>
+        </div>
+  
+        <button type="submit" [disabled]="!contractForm.form.valid">Save Contract</button>
+      </form>
+    </div>
+  </div>
+  

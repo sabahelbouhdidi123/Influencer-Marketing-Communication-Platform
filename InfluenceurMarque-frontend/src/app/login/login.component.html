@@ -1,0 +1,67 @@
+
+  <div class="container" #container>
+   
+    <div class="form-container sign-up-container">
+      <form [formGroup]="signupForm" (ngSubmit)="onSubmit()">
+        <div class=title>Create Account</div>
+        <div *ngIf="errorMessage" class="error-message">{{ errorMessage }}</div>
+        <div *ngIf="successMessage" class="success-message">{{ successMessage }}</div>
+        
+        <div class="image-upload">
+          <input type="file" id="profileImage" (change)="onImageSelected($event)" accept="image/*" hidden />
+          <label for="profileImage">
+            <img [src]="imagePreview || 'assets/img/telecharger.png'" alt="Profile Image" id="previewImage" />
+          </label>
+        </div>
+        
+        
+        <input type="text" formControlName="name" placeholder="Name" 
+        [ngClass]="{
+          'input-invalid': (signupForm.get('name')?.touched) && signupForm.get('name')?.invalid
+        }" />
+
+        <input type="email" formControlName="email" placeholder="Email"  [ngClass]="{
+          'input-invalid': (signupForm.get('email')?.touched) && signupForm.get('email')?.invalid
+        }"
+        />
+        <div class="userType">
+          <input type="radio" formControlName="userType" value="INFLUENCER" id="influencer" checked />
+          <label for="influencer">Influencer</label>
+          
+          <input type="radio" formControlName="userType" value="PARTNER" id="brand" />
+          <label for="brand">Brand</label>
+          <div class="glass-glider"></div>
+        </div>   
+        <button type="submit" [disabled]="signupForm.invalid">Sign Up</button>
+
+      </form>
+    </div>
+    <div class="form-container sign-in-container">
+      <form (ngSubmit)="handleLogin()" >
+        <div class=title>Sign in</div>
+        <div *ngIf="errorMessage" class="error-message">{{ errorMessage }}</div>
+        <div *ngIf="successMessage" class="success-message">{{ successMessage }}</div>
+        
+        <input type="email" placeholder="Email" name="email" [(ngModel)]="email" />
+        <input type="password" placeholder="Password" name="password" [(ngModel)]="password"/>
+        <a href="#">Forgot your password?</a>
+        <button type="submit">Sign In</button>
+      </form>
+    </div>
+    <div class="overlay-container">
+      <div class="overlay">
+        <div class="overlay-panel overlay-left">
+          <h5>Welcome Back!</h5>
+          <p>To keep connected with us please login with your personal info</p>
+          <button class="ghost" #signInButton type="button">Sign In</button>
+        </div>
+        <div class="overlay-panel overlay-right">
+          <h5>Hello, Friend!</h5>
+          <p>Enter your personal details and start journey with us</p>
+          <button class="ghost" #signUpButton type="button">Sign Up</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  

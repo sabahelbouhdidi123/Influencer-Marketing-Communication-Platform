@@ -1,0 +1,18 @@
+<div class="container" #container>
+    <div class="project-form">
+      <h2>{{project.name}}</h2>
+  
+      <form (ngSubmit)="deleteProject()" #projectForm="ngForm">
+  
+      
+  
+        <div class="warning-message">
+            ⚠️ If you delete this project, all associated elements such as
+            contracts will also be permanently deleted and cannot be recovered.
+          </div>
+  
+        <button type="submit" [disabled]="!projectForm.form.valid">Delete project</button>
+      </form>
+    </div>
+  </div>
+  

@@ -1,0 +1,139 @@
+.home-wrapper {
+  padding: 25px;
+}
+
+/* Section bienvenue */
+.welcome {
+  background-color:#f7e3f3;
+  border-radius: 12px;
+  padding: 25px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.welcome-text {
+  font-size: 15px;
+  color: #333;
+  line-height: 1.6;
+}
+.welcome-text strong {
+  font-size: 16px;
+}
+.welcome img {
+  height: 150px;
+}
+
+/* Carrousel */
+.faculty-section {
+  position: relative;
+  margin-top: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.faculty-cards {
+  display: flex;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+  gap: 20px;
+  width: 840px; /* 3 cartes visibles */
+  padding-right: 20px; /* Espace pour la dernière */
+}
+
+.faculty-card {
+  flex: 0 0 222px;
+  background: #fff;
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  transition: transform 0.3s;
+  text-align: center;
+}
+
+.faculty-card:hover {
+  transform: translateY(-5px);
+}
+
+.card-top {
+  position: relative;
+  background-color:#fbebf8;
+  border-radius: 12px 12px 0 0;
+  padding: 10px;
+  display: flex;
+  align-items: center;
+}
+.profile-pic {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  border: 3px solid #fff;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  margin-right: auto;
+}
+.tag {
+  background: #b381a9;
+  color: #fff;
+  font-size: 11px;
+  font-weight: bold;
+  padding: 4px 15px;
+  border-radius: 12px;
+  position: absolute;
+  right: 10px;
+  top: 10px;
+}
+
+/* Stats et icônes */
+h6 { margin: 12px 0 5px; 
+font-size: 20px;}
+
+.county{
+  font-size: 13px;
+  font-weight: bold;
+}
+.field { color: #b381a9; font-weight: 500; margin-bottom: 15px; }
+.stats {
+  display: flex;
+  justify-content: space-around;
+  margin-bottom: 15px;
+  font-size: 14px;
+}
+.stats div strong { font-size: 16px; color: #333; }
+.social-icons a {
+  margin: 0 6px;
+  color: #b381a9;
+  font-size: 18px;
+  transition: color 0.3s;
+}
+.social-icons a:hover { color: #f5d3ee; }
+
+/* Boutons navigation */
+.nav-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: #b381a9;
+  color: #fff;
+  border: none;
+  font-size: 24px;
+  padding: 8px 12px;
+  border-radius: 50%;
+  cursor: pointer;
+  z-index: 10;
+  transition: background 0.3s;
+}
+.nav-btn:hover { background: #8a5e81; }
+.nav-btn.left { left: 10px; }
+.nav-btn.right { right: 10px; }
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .faculty-cards { width: 560px; } /* 2 cartes */
+}
+@media (max-width: 768px) {
+  .faculty-cards { width: 280px; } /* 1 carte */
+}
+@media (max-width: 480px) {
+  .welcome { flex-direction: column; text-align: center; }
+  .welcome img { margin-top: 15px; }
+}

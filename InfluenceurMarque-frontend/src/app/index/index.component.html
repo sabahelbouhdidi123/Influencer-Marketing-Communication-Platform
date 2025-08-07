@@ -1,0 +1,109 @@
+<div class="body-wrapper">
+    <!-- Header -->
+    <header [ngClass]="{ 'scrolled': isScrolled }">
+      <div class="logo">
+        <img src="assets/img/logo-transparent.png" alt="DS Logo" />
+      </div>
+      <button 
+        class="toggle-menu" 
+        aria-label="Toggle menu"
+        (click)="toggleMenu()"
+        [attr.aria-expanded]="menuOpen"
+        aria-controls="nav-menu"
+      >
+        &#9776;
+      </button>
+  
+      <nav>
+        <ul class="menu">
+          <li><a href="#" (click)="setActiveSection(0); $event.preventDefault()">Home</a></li>
+          <li><a (click)="openLoginDialog()">Login</a></li>
+          <li><a href="#" (click)="setActiveSection(1); $event.preventDefault()">About</a></li>
+          <li><a href="#" (click)="setActiveSection(2); $event.preventDefault()">Contact</a></li>
+        </ul>
+      </nav>
+    </header>
+  
+    <!-- Main Content -->
+    <main>
+      <!-- Hero Section -->
+      <section id="hero">
+        <div *ngIf="activeSection === 0" class="home-title">
+          <h1>
+            The multi-functional platform for <br>
+            <span class="highlight">influencer</span> partnerships <br />
+            and <span class="highlight">influencer</span> marketing!
+          </h1>
+          <a (click)="openLoginDialog()" class="home-title-button">Start Now</a>
+        </div>
+
+        <!-- About Section -->
+        <section id="about" *ngIf="activeSection === 1" class="about">
+          <h2 class="sous-titre-sect">Who are we?</h2>
+          <div class="description">
+            <div class="desc">
+              <p>
+                In the age of social media and influencer marketing, it's rare to find
+                effective ways to connect brands with influencers.
+                DS helps unlock your full potential by enabling powerful partnerships
+                between brands and creators.
+              </p>
+  
+              <section class="card-section">
+                <div class="card">
+                  <div class="icon">
+                    <img src="assets/img/uni.png" alt="">
+                  </div>
+                  <h3>Simplify Collaborations</h3>
+                </div>
+                <div class="card">
+                  <div class="icon">
+                    <img src="assets/img/influencee.png" alt="">
+                  </div>
+                  <h3>Connect Brands with the Right Influencers</h3>
+                </div>
+                <div class="card">
+                  <div class="icon">
+                    <img src="assets/img/communication.png" alt="">
+                  </div>
+                  <h3>Centralize Communication</h3>
+                </div>
+              </section>
+            </div>
+          </div>
+        </section>
+          
+          <div *ngIf="activeSection === 2"  class="contact-wrapper">
+            <div class="contact-form">
+              <form>
+                <input type="text" placeholder="Name" />
+                <input type="email" placeholder="Email" />
+                <textarea placeholder="What's on your mind?"></textarea>
+                <button type="submit">Submit</button>
+              </form>
+            </div>
+          
+            <div class="contact-info">
+              <h2>Let’s Connect</h2>
+              <p>Have a question, feedback, or just want to say hello? Send us a message and we’ll get back to you soon.</p>
+              <div class="social-icons">
+                <a href="https://twitter.com" target="_blank" aria-label="Twitter">
+                  <img src="assets/img/twitter.png" alt="Twitter" />
+                </a>
+                <a href="https://facebook.com" target="_blank" aria-label="Facebook">
+                  <img src="assets/img/facebook.png" alt="Facebook" />
+                </a>
+                <a href="https://instagram.com" target="_blank" aria-label="Instagram">
+                  <img src="assets/img/instagram.png" alt="Instagram" />
+                </a>
+                <a href="https://linkedin.com" target="_blank" aria-label="LinkedIn">
+                  <img src="assets/img/linkedin.png" alt="LinkedIn" />
+                </a>
+              </div>
+              
+            </div>
+          </div>
+      </section>
+    </main>
+  </div>
+  

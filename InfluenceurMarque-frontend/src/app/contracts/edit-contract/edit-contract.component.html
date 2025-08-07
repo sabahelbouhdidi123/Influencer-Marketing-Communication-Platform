@@ -1,0 +1,18 @@
+<div class="container" #container>
+    <div class="glass-radio-group">
+        <input type="radio" name="status" id="status-inprocess" [(ngModel)]="status" value="IN_PROCESS" />
+        <label for="status-inprocess">In process</label>
+      
+        <input type="radio" name="status" id="status-sign" [(ngModel)]="status" value="SIGNED" />
+        <label for="status-sign">Sign</label>
+      
+        <input type="radio" name="status" id="status-reject" [(ngModel)]="status" value="REJECTED" />
+        <label for="status-reject">Reject</label>
+      
+        <div class="glass-glider"></div>
+      </div>
+      
+      <button (click)="onSave()">Save</button>
+      
+  </div>
+  

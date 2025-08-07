@@ -1,0 +1,57 @@
+<div class="contracts-wrapper">
+
+ <div class="top-bar">
+  
+
+  <div class="actions" *ngIf="user?.userType === 'PARTNER'">
+    <button class="add-button" (click)="onAddContract()">+ Add Contract</button>
+  </div>
+
+  <div class="search-bar">
+    <input type="text" [(ngModel)]="searchTerm" placeholder="Search contracts..." />
+  </div>
+</div>
+
+  <div class="contract-table">
+    <table>
+      <thead>
+        <tr>
+          <th></th>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Email</th>
+          <th>Project</th>
+          <th>Created at</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let contract of  filteredContracts">
+          <td>
+            <img class="avatar" [src]="getOtherUserInfo(contract).profilePicture || 'assets/img/inconnu.png'" alt="Profile" />
+          </td>
+          <td>
+            {{ getOtherUserInfo(contract).name }}
+          </td>
+          <td>
+            {{ getOtherUserInfo(contract).type}}
+          </td>
+          <td>
+            {{ getOtherUserInfo(contract).email}}
+          </td>
+          <td>
+            {{ getProjectName(contract.projectId) }}
+          </td>
+          <td>
+            {{ formatDateArray(contract.created_at) }}
+          </td>
+
+          <td>
+            <span class="status" [ngClass]="contract.status.toLowerCase()" (click)="onEditContract(contract)">{{ contract.status }}</span>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  
+</div>

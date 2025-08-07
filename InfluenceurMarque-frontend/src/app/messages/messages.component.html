@@ -1,0 +1,64 @@
+<div class="chat-app" *ngIf="!loading">
+    <!-- Sidebar -->
+    <div class="sidebar">
+      <div class="search-bar">
+        <input type="text" placeholder="Search contacts..." 
+        [(ngModel)]="searchTerm"/>
+        <i class="fa fa-search"></i>
+      </div>
+    
+  
+      <div
+        class="contact"
+        *ngFor="let cvr of filteredConversations"
+        (click)="selectConversation(cvr)"
+        [class.active]="selectedConversation?.otherUser?.id === cvr.otherUser?.id"
+      >
+        <img [src]="cvr.otherUser?.profilePicture || 'assets/img/inconnu.png'" alt="User" />
+        <div class="contact-info">
+          <h4>{{ cvr.otherUser?.name || 'User' }}</h4>
+          <p [ngStyle]="{
+            'font-weight': cvr.status === 'UNREAD' && cvr.recipientId === user.id  ? 'bold' : 'normal',
+            'color': cvr.status === 'UNREAD' && cvr.recipientId === user.id  ? '#6c5ce7' : '#444'
+          }">{{ cvr.text }}</p>
+        </div>
+      </div>
+    </div>
+  
+    <!-- Chat area -->
+    <div class="chat-area" *ngIf="selectedConversation">
+      <div class="chat-header">
+        <img [src]="selectedConversation.otherUser?.profilePicture || 'assets/img/inconnu.png'" alt="" />
+        <div>
+          <h3>Chat with {{ selectedConversation.otherUser?.name }}</h3>
+          <small>{{ filteredMessages.length }} Messages</small>
+        </div>
+      </div>
+  
+      <div class="chat-messages">
+        <div
+          class="message"
+          *ngFor="let msg of filteredMessages"
+          [ngClass]="{ 'sent': msg.senderId === user.id, 'received': msg.senderId !== user.id }"
+        >
+          <p>{{ msg.text }}</p>
+          <span class="message-date">{{ msg.sentAt | date:'shortTime' }}</span>
+        </div>
+      </div>
+  
+      <div class="chat-input">
+        <textarea [(ngModel)]="newMessage" placeholder="Type your message..."></textarea>
+        <button (click)="sendMessage()">➤</button>
+      </div>
+    </div>
+  
+    <div class="chat-area" *ngIf="!selectedConversation">
+        <div class="empty-chat">
+          <img src="assets/img/logo-transparent.png" alt="App Logo" class="empty-logo" />
+          <h2> Let’s get the conversation started ... </h2>
+        </div>
+      </div>
+      
+      
+  </div>
+  

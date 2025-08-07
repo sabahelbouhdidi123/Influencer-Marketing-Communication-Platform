@@ -1,0 +1,128 @@
+<div class="body-wrapper">
+    <!-- Logo -->
+    <div class="logo-container">
+      <img src="assets/img/logo-transparent.png" alt="Logo" class="logo" />
+    </div>
+  
+    <!-- Card ou message d'erreur -->
+    <ng-container *ngIf="isTokenValid;">
+      <div class="card">
+        <div class="left">
+          <img
+            [src]="profileImage || 'assets/img/default-profile.png'"
+            alt="Profile Photo"
+            class="profile-img"
+          />
+          <h5>{{ userName }}</h5>
+          <p>
+            👋 Welcome, {{ userName }}!<br />
+            You’re almost done. Please complete your profile below.
+          </p>
+        </div>
+  
+        <div class="right">
+          <h3>Complete Your Profile</h3>
+          <div *ngIf="successMessage" class="success-message">
+            {{ successMessage }}
+            <a routerLink="/" class="home-link"> Log in </a>
+          </div>
+          
+          <div *ngIf="errorMessage" class="error-message">
+            {{ errorMessage }}
+          </div>
+          
+          <form #form="ngForm" (ngSubmit)="onSubmit(form)">
+            <!-- Email -->
+            <input
+              type="email"
+              id="email"
+              name="email"
+              placeholder="Enter your email"
+              [(ngModel)]="userEmail"
+              readonly
+            />
+  
+            <!-- Password -->
+            <input
+              type="password"
+              id="password"
+              name="password"
+              placeholder="Enter your password"
+              [(ngModel)]="password"
+              required
+            />
+  
+            <!-- Confirm Password -->
+            <input
+              type="password"
+              id="confirm"
+              name="confirm"
+              placeholder="Confirm your password"
+              [(ngModel)]="confirmPassword"
+              required
+            />
+  
+            <!-- Country -->
+            <select [(ngModel)]="selectedCountry" name="country" (change)="onCountryChange()" required>
+              <option value="" disabled>Select your country</option>
+              <option *ngFor="let c of countries" [value]="c">{{ c }}</option>
+            </select>
+  
+            <!-- City -->
+            <select [(ngModel)]="selectedCity" name="city" [disabled]="!cities.length" required>
+              <option value="" disabled>Select your city</option>
+              <option *ngFor="let c of cities" [value]="c">{{ c }}</option>
+            </select>
+  
+            <!-- Description -->
+            <textarea
+              id="description"
+              name="description"
+              rows="3"
+              placeholder="Write a short description..."
+              [(ngModel)]="description"
+            ></textarea>
+  
+            <!-- Social media (if influencer) -->
+            <div class="social-section" *ngIf="userType === 'INFLUENCER'">
+              <div class="add-row">
+                <select [(ngModel)]="selectedPlatform" name="platformSelect">
+                  <option value="" disabled>Select a platform</option>
+                  <option *ngFor="let p of platforms" [value]="p" [disabled]="addedPlatforms.includes(p)">
+                    {{ p | titlecase }}
+                  </option>
+                </select>
+                <button type="button" class="add-btn" (click)="addSocial()">Add</button>
+              </div>
+  
+              <div class="error-msg" *ngIf="errorMessage">{{ errorMessage }}</div>
+  
+              <div *ngFor="let platform of addedPlatforms" class="social-input">
+                <i [class]="iconMap[platform]"></i>
+                <input
+                  type="url"
+                  [name]="platform"
+                  placeholder="{{ platform | titlecase }} Profile URL"
+                  [(ngModel)]="socialLinks[platform]"
+                  required
+                />
+                <button type="button" class="remove-btn" (click)="removeSocial(platform)">
+                  <i class="fas fa-trash-alt"></i>
+                </button>
+              </div>
+            </div>
+  
+            <button type="submit">Complete Registration</button>
+          </form>
+        </div>
+      </div>
+    </ng-container>
+  
+    <!-- Message si token invalide -->
+    <div *ngIf="!isTokenValid" class="invalid-token-message">
+        <h5>❌ Lien d'inscription invalide ou expiré</h5>
+        <p>Veuillez demander un nouveau lien d'inscription.</p>
+      </div>
+      
+  </div>
+  

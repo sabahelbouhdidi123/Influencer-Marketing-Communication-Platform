@@ -1,0 +1,51 @@
+<div class="projects-wrapper">
+
+    <div class="top-bar">
+     
+   
+     <div class="actions" *ngIf="user?.userType === 'PARTNER'">
+       <button class="add-button" (click)="onAddProject()">+ Add project</button>
+     </div>
+   
+     <div class="search-bar">
+       <input type="text" [(ngModel)]="searchTerm" placeholder="Search projects..." />
+     </div>
+   </div>
+   
+     <div class="project-table">
+       <table>
+         <thead>
+           <tr>
+             <th>Name</th>
+             <th>Description</th>
+             <th>Created at</th>
+             <th>Contracts</th>
+             <th></th>
+           </tr>
+         </thead>
+         <tbody>
+           <tr *ngFor="let project of  filteredProjects()">
+            
+             <td>
+               {{ project.name }}
+             </td>
+             <td>
+               {{ project.description}}
+             </td>
+             <td>
+               {{ formatDateArray(project.created_at) }}
+             </td>
+             <td>
+              <i class="fas fa-eye action-icon" (click)="onViewContractsProject(project)"></i>
+             </td>
+   
+             <td>
+                <i class="fas fa-edit action-icon" (click)="onEditProject(project)"></i>
+                <i class="fas fa-trash action-icon" (click)="onDeleteProject(project)"></i>
+            </td>
+           </tr>
+         </tbody>
+       </table>
+     </div>
+     
+   </div>

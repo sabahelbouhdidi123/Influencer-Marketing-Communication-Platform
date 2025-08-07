@@ -1,0 +1,36 @@
+<mat-dialog-content class="dialog-scrollable">
+
+<div class="contracts-wrapper-cards">
+  
+    <div class="search-bar">
+     <h3>{{ project.name }} Contracts</h3>
+
+      <input
+        type="text"
+        [(ngModel)]="searchTerm"
+        placeholder="Search contracts..."
+      />
+    </div>
+  
+    <div class="cards-grid">
+      <div class="contract-card" *ngFor="let contract of filteredContracts">
+        <div class="card-header">
+          <img
+            class="avatar"
+            [src]="getOtherUserInfo(contract).profilePicture || 'assets/img/inconnu.png'"
+            alt="Profile"
+          />
+          <div class="user-info">
+            <h3>{{ getOtherUserInfo(contract).name }}</h3>
+          </div>
+        </div>
+  
+        <div class="card-body">
+          <p><strong>Email:</strong> {{ getOtherUserInfo(contract).email }}</p>
+          <p><strong>Status:</strong> {{ contract.status }}</p>
+          <p><strong>Created:</strong> {{ formatDateArray(contract.created_at) }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</mat-dialog-content>

@@ -1,0 +1,33 @@
+<div class="container" #container>
+    <div class="project-form">
+      <h2>Edit Project</h2>
+  
+      <form (ngSubmit)="updateProject()" #projectForm="ngForm">
+  
+        <!-- Name -->
+        <div class="form-group">
+          <label for="name">Name</label>
+          <input
+            id="name"
+            name="name"
+            [(ngModel)]="name"
+            required
+          >
+        </div>
+  
+        <!-- Description -->
+        <div class="form-group">
+          <label for="description">Description</label>
+          <textarea
+            id="description"
+            name="description"
+            [(ngModel)]="description"
+            required
+          ></textarea>
+        </div>
+  
+        <button type="submit" [disabled]="!projectForm.form.valid">Update project</button>
+      </form>
+    </div>
+  </div>
+  

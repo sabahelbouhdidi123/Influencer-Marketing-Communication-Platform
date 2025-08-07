@@ -1,0 +1,62 @@
+<div class="navbar-wrapper">
+<div class="sidebar" [class.collapsed]="collapsed" id="sidebar">
+  <img src="assets/img/logo-transparent.png" alt="DS Logo" />
+   
+    <ul *ngIf="user?.userType !== 'ADMIN'; else adminMenu">
+      <li [class.active]="activeMenu === 'home'" (click)="setActive('home')">
+        <i class="fas fa-home"></i><span *ngIf="!collapsed">Home</span>
+      </li>      
+     
+      <li [class.active]="activeMenu === 'messages'" (click)="setActive('messages')">
+        <i class="fas fa-envelope"></i><span *ngIf="!collapsed">Messages</span>
+      </li>
+      <li [class.active]="activeMenu === 'clients'" (click)="setActive('clients')">
+        <i class="fas fa-users"></i><span *ngIf="!collapsed">Partners List</span>
+      </li>
+      <li [class.active]="activeMenu === 'landing'" (click)="setActive('landing')">
+        <i class="fas fa-clipboard"></i><span *ngIf="!collapsed">Contracts List</span>
+      </li>
+
+      <li *ngIf="user.userType ==='PARTNER'" [class.active]="activeMenu === 'projects'" (click)="setActive('projects')">
+        <i class="fas fa-project-diagram"></i><span *ngIf="!collapsed">Projects List</span>
+      </li>
+    </ul>
+
+    <ng-template #adminMenu>
+  <ul>
+    <li [class.active]="activeMenu === 'dashboard'" (click)="setActive('dashboard')">
+      <i class="fas fa-chart-line"></i><span *ngIf="!collapsed">Dashboard</span>
+    </li>
+  </ul>
+</ng-template>
+  </div>
+  
+  <div class="main">
+    <div class="topbar">
+      <button class="toggle-btn" (click)="toggleSidebar()"><i class="fas fa-bars"></i></button>
+      <div class="user-menu" (click)="toggleUserMenu($event)">
+        <img [src]="user.profilePicture || 'assets/img/inconnu.png'" alt="Profile" />
+
+       
+        <div class="user-dropdown" *ngIf="userMenuOpen" id="userDropdown">
+          {{user.name}}<br><p class="userEmail">{{user.email}}</p><hr>
+          <a href="#"><i class="fas fa-user-edit"></i> Edit Profil</a>
+          <a href="#" (click)="handleLogout()"><i class="fas fa-sign-out-alt"></i> Log out</a>
+        </div>
+      </div>
+    </div>
+    <app-home *ngIf="activeMenu === 'home'" (messageRequested)="handleSendMessage($event)"></app-home>
+    <app-daschboard *ngIf="activeMenu === 'dashboard'"></app-daschboard>
+    <app-messages *ngIf="activeMenu === 'messages'" [initialRecipient]="selectedRecipient"></app-messages>
+    <app-partners *ngIf="activeMenu === 'clients'"></app-partners>
+    <app-contracts *ngIf="activeMenu === 'landing'"></app-contracts>
+    <app-project *ngIf="activeMenu === 'projects'"></app-project>
+    <app-daschboard *ngIf="activeMenu === 'daschboard'"></app-daschboard>
+
+
+  </div>
+
+
+
+</div>
+  

@@ -1,0 +1,174 @@
+.contracts-wrapper{
+    padding: 25px;
+    margin-top: 7%;
+  }
+  .contract-table {
+    max-width: 1000px;
+    margin: 2rem auto;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+    background: #fff;
+  }
+  
+  h2.title {
+    text-align: center;
+    font-size: 1.8rem;
+    margin: 1rem 0;
+    color: #333;
+  }
+  
+  table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  
+  thead {
+    background-color: #f5f5f5;
+  }
+  
+  thead th {
+    padding: 1rem;
+    text-align: left;
+    color: #666;
+    font-weight: 600;
+    font-size: 0.9rem;
+  }
+  
+  tbody tr {
+    border-bottom: 1px solid #eee;
+  }
+  
+  tbody td {
+    padding: 0.8rem 1rem;
+    vertical-align: middle;
+  }
+  
+  input[type="text"],
+  input[type="email"] {
+    width: 100%;
+    padding: 0.4rem 0.6rem;
+    font-size: 0.95rem;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    transition: border 0.3s ease;
+  }
+  
+  input:focus {
+    border-color: #4c9aff;
+    outline: none;
+  }
+  
+  .avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+  
+  .status {
+    padding: 0.4rem 0.8rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    text-transform: capitalize;
+    font-weight: bold;
+  }
+  
+  .status.in_progress {
+    background-color: #ffe58f;
+    color: #ad8b00;
+  }
+  
+  .status.signed {
+    background-color: #b7eb8f;
+    color: #389e0d;
+  }
+  
+  .status.rejected {
+    background-color: #ffa39e;
+    color: #cf1322;
+  }
+  .top-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between; /* ✅ Séparation gauche/droite */
+    margin: 2rem auto 20px auto;
+    gap: 20px;
+    flex-wrap: wrap;
+    max-width: 1000px;
+    padding: 0 1rem; /* facultatif : pour qu'ils ne collent pas trop aux bords */
+  }
+  
+  .actions {
+    flex-shrink: 0;
+  }
+  
+  .search-bar {
+    max-width: 400px;
+    width: 100%;
+  }
+  
+  .search-bar input {
+    width: 90%;
+    padding: 10px 15px;
+    border-radius: 20px;
+    border: 1px solid #ccc;
+    font-size: 1em;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+  }
+  
+  .add-button {
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    font-size: 1em;
+    border-radius: 20px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  
+  .add-button:hover {
+    background-color: #45a049;
+  }
+  
+
+  @media (max-width: 767px) {
+    .contract-table table,
+    .contract-table thead,
+    .contract-table tbody,
+    .contract-table th,
+    .contract-table td,
+    .contract-table tr {
+      display: block;
+      width: 100%;
+      padding: 10px;;
+    }
+  
+    .contract-table thead tr {
+      display: none; 
+    }
+  
+    .contract-table tbody tr {
+      margin-bottom: 1rem;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      padding: 1rem;
+      background: #fff;
+    }
+  
+    .contract-table tbody td {
+      padding: 0.5rem 0;
+      border: none;
+      border-bottom: 1px solid #eee;
+      white-space: normal;
+      text-align: left;
+      padding-left: 0; 
+      position: static; 
+    }
+  
+    .contract-table tbody td:last-child {
+      border-bottom: none;
+    }
+  }
+  

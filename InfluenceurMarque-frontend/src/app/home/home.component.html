@@ -1,0 +1,47 @@
+<div class="home-wrapper">
+
+  <!-- Section de bienvenue -->
+  <div class="welcome">
+    <div class="welcome-text">
+      <strong>Welcome {{user.name}} !</strong><br>
+      We’re excited to have you with us.<br>
+      Our services help you connect better with your partners, making communication easy and effective.<br>
+      Thanks for choosing DS!!
+    </div>
+    <img src="assets/img/Partenaires.png" alt="">
+  </div>
+
+  <!-- Section des profils -->
+  <div class="faculty-section">
+    <!-- Bouton gauche -->
+    <button class="nav-btn left" (click)="scrollLeft()">&#10094;</button>
+
+    <!-- Carrousel -->
+    <div class="faculty-cards" #carousel>
+      <div class="faculty-card" *ngFor="let profile of filteredProfiles">
+        <div class="card-top">
+          <img [src]="profile.profilePicture || 'assets/img/telecharger.png'" alt="{{profile.name}}" class="profile-pic">
+          <span class="tag"  (click)="goToMessages(profile)">Send Message</span>
+        </div>
+
+        <h6>{{ profile.name }}</h6>
+        <p class="field">{{ toCapitalized(profile.userType) || '' }}</p><hr>
+        <p class="county">{{ profile.city || '' }} , {{ profile.country || '' }}</p>
+        <p class="description">{{ profile.description || '' }}</p>
+        
+
+        <div class="social-icons" *ngIf="profile.userType === 'INFLUENCER' && influencersSocials[profile.id]">
+          <a *ngFor="let social of influencersSocials[profile.id]" 
+             [href]="social.link" target="_blank">
+             <i [ngClass]="iconMap[social.platform]"></i>
+          </a>
+        </div>
+        
+      </div>
+    </div>
+
+    <!-- Bouton droit -->
+    <button class="nav-btn right" (click)="scrollRight()">&#10095;</button>
+  </div>
+
+</div>

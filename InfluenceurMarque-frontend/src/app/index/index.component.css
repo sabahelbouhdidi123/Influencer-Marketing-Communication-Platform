@@ -1,0 +1,432 @@
+/* =============================
+   Reset and Base Styles
+============================= */
+@import url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Quicksand', sans-serif;
+  }
+  
+  
+  .body-wrapper {
+    position: relative;
+    background-color: #ffd9cd;
+    min-height: 100vh;
+  }
+  
+  /* =============================
+     Header Styles
+  ============================= */
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 8%;
+    background-color: transparent;
+    height: 80px;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+    transition: background-color 0.3s ease;
+  }
+  
+  header.scrolled {
+    background-color: rgba(12, 33, 56, 0.95);
+  }
+  
+  .logo img {
+    height: 78px;
+  }
+  
+  /* Hamburger menu button */
+  .toggle-menu {
+    display: none;
+    width: 50px;
+    height: 50px;
+    cursor: pointer;
+    font-size: 2rem;
+    color: white;
+    background: transparent;
+    border: none;
+  }
+  
+  /* Navigation Menu */
+  .menu {
+    display: flex;
+    list-style: none;
+  }
+  
+  .menu li {
+    margin: 0 15px;
+  }
+  
+  .menu li a {
+    color: white;
+    text-decoration: none;
+    text-transform: uppercase;
+    font-size: 15px;
+    position: relative;
+    transition: color 0.3s ease;
+  }
+  
+  .menu li a:hover {
+    color: #ff9797;
+  }
+  
+  .menu li a::before {
+    content: "";
+    position: absolute;
+    bottom: -5px;
+    width: 0;
+    height: 3px;
+    background-color: #ff9797;
+    transition: width 0.5s;
+  }
+  
+  .menu li a:hover::before {
+    width: 100%;
+  }
+  
+  /* =============================
+     Hero Section
+  ============================= */
+  section#hero {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 10%;
+    flex-wrap: wrap;
+    background-image:
+      linear-gradient(rgba(12, 33, 56, 0.9), rgba(232, 18, 200, 0.5)),
+      url("/assets/img/marketing-influence1.jpg");
+    
+    height: 100vh;
+    text-align: center;
+    color: white;
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: 0 0;
+   
+  }
+  
+  .home-title {
+    margin-top: 5%;
+    width: 100%;
+  }
+  
+  .home-title h1 {
+    font-size: 2.5rem;
+    font-family: 'Balsamiq Sans', cursive;
+    font-weight: 100;
+    color: #f2c7db;
+    line-height: 1.3;
+  }
+  
+  .home-title .highlight {
+    color: #b19fdd;
+    font-style: italic;
+  }
+  
+  /* =============================
+     About Section
+  ============================= */
+  .about {
+    padding: 5% 10%;
+    width: 100%;
+    justify-content: center;
+    justify-items: center;
+  }
+  
+  .sous-titre-sect {
+    text-align: left;
+    font-size: 20px;
+    color: #ff6464;
+    margin: 30px 0 10px;
+  }
+  
+  .description {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 40px;
+  }
+  
+  
+  
+  .desc p {
+    margin-bottom: 30px;
+    font-family: 'Balsamiq Sans', cursive;
+    line-height: 1.8;
+  }
+  
+  
+  
+  .service {
+    width: 30%;
+    padding: 25px 0;
+    box-shadow: 0 0 26px rgba(0, 0, 0, 0.1);
+    border-radius: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background-color: #ff9797;
+    transition: background-color 0.5s, color 0.5s;
+    cursor: default;
+    
+  }
+  
+  .service p {
+    margin-top: 20px;
+    color: #351c75;
+    font-weight: 500;
+  }
+  .service img{
+    width: 10px;
+    height: 10px;
+  }
+  .service:hover {
+    background-color: #ff6464;
+    color: #ffe4cf;
+  }
+  
+  .service:hover p {
+    color: #ffe4cf;
+  }
+
+  .card-section {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    padding: 20px;
+    justify-content: center;
+  }
+  
+  .card {
+    background-color: #d4d6fa;
+    width: 230px;
+    min-height: 180px;
+    padding: 20px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+  }
+  
+  .card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+  }
+  
+  .icon {
+    border-radius: 50%;
+    padding: 13px;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #6E7AFF;
+  }
+  
+  .icon img {
+    width: 40px;
+    height: 40px;
+  }
+  
+  .card h3 {
+    font-size: 16px;
+    color: #1d2364;
+    line-height: 1.4;
+  }
+  
+  /* =============================
+     Social Icons
+  ============================= */
+  
+  /* =============================
+     Responsive Styles
+  ============================= */
+  @media (max-width: 900px) {
+    header {
+      flex-wrap: wrap;
+      padding: 0 5%;
+    }
+  
+    .toggle-menu {
+      display: block;
+    }
+  
+    .menu {
+      display: none;
+      flex-direction: column;
+      width: 100%;
+      background-color: #222;
+      position: absolute;
+      top: 80px;
+      left: 0;
+      z-index: 1;
+    }
+  
+    .menu.responsive {
+      display: flex;
+    }
+  
+    section#hero {
+      flex-direction: column;
+      text-align: center;
+      height: auto;
+      padding-bottom: 50px;
+    }
+  
+    .home-title,
+    .desc,
+    .description img {
+      width: 100%;
+    }
+  
+    .description {
+      flex-direction: column;
+      align-items: center;
+      gap: 30px;
+    }
+  
+    .service {
+      width: 80%;
+    }
+  
+    
+  }
+  
+  .home-title-button {
+    background-color: #ff9797;        /* Bleu foncé */
+    color: #ffffff;                   /* Texte blanc */
+    font-weight: 600;                 /* Texte un peu épais */
+    font-size: 1.1rem;                /* Taille de texte agréable */
+    padding: 0.75rem 2rem;            /* Espace vertical + horizontal */
+    border: none;                    /* Pas de bordure par défaut */
+    border-radius: 30px;             /* Bords arrondis doux */
+    cursor: pointer;                 /* Curseur pointeur au survol */
+    box-shadow: 0 4px 12px rgba(12, 33, 56, 0.3); /* Ombre subtile */
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    user-select: none;               /* Empêche la sélection du texte */
+    margin-top: 4%;
+  }
+  
+  .home-title-button:hover {
+    background-color: #154d87;       /* Bleu plus clair au hover */
+    transform: scale(1.05);          /* Légère mise à l’échelle */
+  }
+  
+  .home-title-button:active {
+    background-color: #0a1a2a;       /* Bleu très foncé quand on clique */
+    transform: scale(0.98);          /* Légère contraction au clic */
+  }
+  
+  .home-title-button:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px #4da6ff;  /* Focus visible bleu clair */
+  }
+
+
+
+.contact-wrapper {
+  display: flex;
+  max-width: 900px;
+  margin: 0 auto;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+  border-radius: 10px;
+  overflow: hidden;
+  background: white;
+  margin-top: 40px;
+}
+
+.contact-form {
+  flex: 1;
+  padding: 40px;
+}
+
+.contact-form form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.contact-form input,
+.contact-form textarea {
+  padding: 12px 16px;
+  border: 1px solid #ddd;
+  border-radius: 30px;
+  font-size: 14px;
+  outline: none;
+  resize: none;
+}
+.contact-form textarea {
+  border-radius: 10px;
+  height: 150px;
+
+}
+
+.contact-form button {
+  background: #6e7aff;
+  color: white;
+  border: none;
+  padding: 12px;
+  border-radius: 30px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.contact-form button:hover {
+  background: #525dcc;
+}
+
+.contact-info {
+  flex: 1;
+  background: #d4d6fa;
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+}
+
+.contact-info h2 {
+  margin-bottom: 10px;
+  font-size: 24px;
+  color: #111;
+}
+
+.contact-info p {
+  font-size: 14px;
+  color: #444;
+  margin-bottom: 20px;
+}
+.social-icons {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  margin-top: 10px;
+}
+
+.social-icons a img {
+  width: 20px;
+  height: 20px;
+}
+
+.social-icons a:hover img {
+  transform: scale(1.1);
+}
+
+
+
+  
+  

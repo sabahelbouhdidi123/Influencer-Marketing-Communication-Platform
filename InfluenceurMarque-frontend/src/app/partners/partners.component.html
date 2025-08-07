@@ -1,0 +1,40 @@
+<div class="partners-wrapper">
+  <!-- Search bar -->
+  <div class="search-bar">
+    <input type="text" [(ngModel)]="searchTerm" placeholder="Search by name or email..." />
+  </div>
+
+  <!-- Partner list -->
+  <div class="partner-list">
+    <ng-container *ngIf="filteredProfiles().length > 0; else noResults">
+      <div class="partner-card" 
+           *ngFor="let profile of filteredProfiles()" 
+           (click)="onPartnerClick(profile)">
+        
+        <img [src]="profile.profilePicture || 'assets/img/inconnu.png'" 
+             alt="{{ profile.name }}" 
+             class="partner-logo" />
+
+        <div class="partner-name">{{ profile.name }}</div>
+
+        <div class="partner-description">
+          {{ profile.description || profile.email }}
+        </div>
+
+        <!-- Display contracts if selected -->
+        <div class="contract-cards" *ngIf="selectedProfile?.id === profile.id">
+          <div *ngFor="let contract of selectedContracts" class="contract-card">
+            <div><strong>Project :</strong> {{ getProjectName(contract.projectId)}}</div>
+            <div><strong>Date :</strong> {{ formatDateArray(contract.created_at) }}</div>
+          </div>
+        </div>
+        
+      </div>
+    </ng-container>
+  </div>
+
+  <!-- No results -->
+  <ng-template #noResults>
+    <div class="no-results">No partners found.</div>
+  </ng-template>
+</div>
